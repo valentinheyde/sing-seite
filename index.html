@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f7f2e7">
+<title>Liederbuch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+<script src="thema.js"></script>
+</head>
+<body>
+<header class="kopf">
+  <a class="marke" href="#/">Liederbuch</a>
+  <div class="kopf-knoepfe">
+    <button type="button" id="knopf-qr" class="knopf">QR-Code</button>
+    <button type="button" id="knopf-thema" class="knopf" aria-label="Hell oder dunkel umschalten"></button>
+  </div>
+</header>
+
+<main id="inhalt"></main>
+
+<dialog id="qr-dialog" aria-labelledby="qr-titel">
+  <h2 id="qr-titel">Mitsingen</h2>
+  <div class="qr-wahl" id="qr-wahl" role="group" aria-label="Wohin der Code führt">
+    <button type="button" data-ziel="lied" class="knopf">Dieses Lied</button>
+    <button type="button" data-ziel="alle" class="knopf">Ganze Sammlung</button>
+  </div>
+  <div id="qr-bild" class="qr-bild"></div>
+  <p id="qr-adresse" class="qr-adresse"></p>
+  <div class="qr-fuss">
+    <button type="button" id="qr-teilen" class="knopf">Link teilen</button>
+    <button type="button" id="qr-zu" class="knopf knopf-haupt">Schließen</button>
+  </div>
+</dialog>
+
+<noscript><p class="leer">Diese Seite braucht JavaScript.</p></noscript>
+<script src="vendor/abcjs-basic-min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="lieder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

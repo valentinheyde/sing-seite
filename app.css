@@ -1,0 +1,231 @@
+:root {
+  --grund: #f7f2e7;
+  --flaeche: #fffdf8;
+  --tinte: #211e19;
+  --leise: #6b6457;
+  --linie: #ddd4c2;
+  --akzent: #9b3524;
+  --akzent-tinte: #fffdf8;
+  --schrift: 1;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) {
+    --grund: #14120e;
+    --flaeche: #1e1b15;
+    --tinte: #f1eadb;
+    --leise: #a69d8b;
+    --linie: #3a352b;
+    --akzent: #eaa36c;
+    --akzent-tinte: #14120e;
+    color-scheme: dark;
+  }
+}
+:root[data-thema="dunkel"] {
+  --grund: #14120e;
+  --flaeche: #1e1b15;
+  --tinte: #f1eadb;
+  --leise: #a69d8b;
+  --linie: #3a352b;
+  --akzent: #eaa36c;
+  --akzent-tinte: #14120e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--tinte);
+  font: 1.0625rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+[hidden] { display: none !important; }
+
+.kopf {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .6rem max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left));
+  padding-top: max(.6rem, env(safe-area-inset-top));
+  background: var(--grund);
+  border-bottom: 1px solid var(--linie);
+}
+.marke {
+  font: 600 1.2rem/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: var(--tinte); text-decoration: none; letter-spacing: .01em;
+}
+.kopf-knoepfe { display: flex; gap: .5rem; }
+
+.knopf {
+  min-height: 2.75rem; padding: 0 .95rem;
+  font: inherit; font-size: 1rem; font-weight: 500;
+  color: var(--tinte); background: var(--flaeche);
+  border: 1px solid var(--linie); border-radius: 999px;
+  cursor: pointer; white-space: nowrap;
+}
+.knopf:hover { border-color: var(--leise); }
+.knopf:focus-visible, a:focus-visible, .suche:focus-visible {
+  outline: 3px solid var(--akzent); outline-offset: 2px;
+}
+.knopf[aria-pressed="true"], .knopf-haupt {
+  background: var(--akzent); border-color: var(--akzent); color: var(--akzent-tinte);
+}
+.knopf-gross { font-size: 1.2rem; }
+
+main {
+  max-width: 46rem; margin: 0 auto;
+  padding: 1.25rem max(1rem, env(safe-area-inset-right)) 4rem max(1rem, env(safe-area-inset-left));
+}
+
+/* Liste */
+.seitentitel, .liedtitel {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600; line-height: 1.1; letter-spacing: -.01em; margin: 0;
+  text-wrap: balance;
+}
+.seitentitel { font-size: 2.1rem; margin: .5rem 0 1rem; }
+.suche {
+  width: 100%; min-height: 3.1rem; padding: 0 1.1rem;
+  font: inherit; font-size: 1.1rem; color: var(--tinte);
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px;
+}
+.suche::placeholder { color: var(--leise); }
+.zahl, .hinweis { color: var(--leise); margin: .75rem .25rem .25rem; font-size: .95rem; }
+.hinweis { margin: 0 0 1rem; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li { border-bottom: 1px solid var(--linie); }
+.liste a {
+  display: block; padding: .95rem .25rem; color: inherit; text-decoration: none;
+}
+.liste a:hover .liste-titel { color: var(--akzent); }
+.liste-titel { display: block; font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+.liste-unter { display: block; color: var(--leise); }
+.liste-marken { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
+.liste-marken span {
+  font-size: .8rem; color: var(--leise);
+  border: 1px solid var(--linie); border-radius: 999px; padding: .05rem .6rem;
+}
+.liste-marken:empty { display: none; }
+
+/* Lied */
+.zurueck {
+  display: inline-block; padding: .5rem 0; margin-bottom: .5rem;
+  color: var(--akzent); text-decoration: none; font-weight: 500;
+}
+.liedtitel { font-size: clamp(2rem, 8vw, 2.8rem); }
+.lieduntertitel { margin: .4rem 0 0; font-size: 1.2rem; }
+.liedart { margin: .15rem 0 0; color: var(--leise); font-style: italic; }
+.schalter { display: inline-flex; margin: 1.25rem 0 0; }
+.schalter .knopf { border-radius: 0; margin-left: -1px; }
+.schalter .knopf:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
+.schalter .knopf:last-child { border-radius: 0 999px 999px 0; }
+.schalter .knopf[aria-pressed="true"] { position: relative; }
+.werkzeug { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1.25rem; }
+
+.noten {
+  margin: 0 0 1.5rem; padding: .75rem .5rem .25rem;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px;
+  color: var(--tinte); overflow: hidden;
+}
+.noten svg { display: block; width: 100%; height: auto; }
+.messfeld { position: absolute; left: -9999px; top: 0; width: 200px; visibility: hidden; }
+
+.blaetter { margin: 0 0 1.5rem; display: grid; gap: 1rem; }
+.blatt {
+  background: #fff; border: 1px solid var(--linie); border-radius: 12px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.blatt img { display: block; width: calc(100% * var(--blatt, 1)); max-width: none; height: auto; }
+.blatt .hinweis { margin: 1rem; }
+/* Im dunklen Modus die Blätter umkehren: helle Noten auf dunklem Grund blenden nicht. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) .blatt { background: #000; }
+  :root:not([data-thema="hell"]) .blatt img { filter: invert(1) brightness(.92); }
+}
+:root[data-thema="dunkel"] .blatt { background: #000; }
+:root[data-thema="dunkel"] .blatt img { filter: invert(1) brightness(.92); }
+
+.liedtext { font-size: calc(1.3rem * var(--schrift)); line-height: 1.45; }
+.strophe { margin: 0 0 1.1em; }
+.zeile { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+.strophe-marke {
+  display: block; font-size: .7em; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--akzent);
+}
+
+.angaben {
+  display: grid; grid-template-columns: auto 1fr; gap: .2rem .9rem;
+  margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linie);
+  font-size: .95rem; color: var(--leise);
+}
+.angaben dt { font-weight: 600; }
+.angaben dd { margin: 0; overflow-wrap: anywhere; }
+.angaben:empty { display: none; }
+.druck-code { display: none; }
+
+/* Tür mit Passwort */
+.zu #knopf-qr { display: none; }
+.tuer { max-width: 26rem; margin: 2rem auto 0; display: grid; gap: 1rem; }
+.tuer p { margin: 0; color: var(--leise); }
+.tuer .seitentitel { margin: 0; }
+.tuer-meldung:empty { display: none; }
+.tuer .tuer-meldung { color: var(--akzent); font-weight: 600; }
+
+/* QR-Fenster */
+dialog {
+  width: min(26rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
+  padding: 1.25rem; border: 1px solid var(--linie); border-radius: 18px;
+  background: var(--flaeche); color: var(--tinte); text-align: center;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog h2 {
+  margin: 0 0 .9rem; font: 600 1.5rem/1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  text-wrap: balance;
+}
+.qr-wahl { display: flex; justify-content: center; gap: .5rem; margin-bottom: .9rem; }
+/* Der Code bleibt auch im dunklen Modus schwarz auf weiß, sonst lesen ihn Kameras schlecht. */
+.qr-bild { background: #fff; border-radius: 12px; line-height: 0; }
+.qr-bild svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+.qr-adresse { margin: .75rem 0 1rem; color: var(--leise); font-size: .95rem; overflow-wrap: anywhere; }
+.qr-fuss { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+
+.leer { padding: 2rem 1rem; text-align: center; }
+
+/* Ausdruck auf A4 */
+@page { size: A4 portrait; margin: 15mm; }
+@media print {
+  :root, :root[data-thema="dunkel"], :root:not([data-thema="hell"]) {
+    --grund: #fff; --flaeche: #fff; --tinte: #000; --leise: #333; --linie: #999; --akzent: #000;
+    color-scheme: light;
+  }
+  body { font-size: 11pt; background: #fff; }
+  .kopf, .werkzeug, .schalter, .zurueck, .suche, dialog, .zahl { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .liedtitel { font-size: 26pt; text-align: center; }
+  .lieduntertitel, .liedart { text-align: center; }
+  .lieduntertitel { font-size: 13pt; }
+  .noten { border: 0; padding: 0; margin: 8mm 0 6mm; border-radius: 0; overflow: visible; }
+  .noten > *, .noten svg { break-inside: avoid; }
+  .noten[hidden], .liedtext[hidden] { display: block !important; }
+  main:not(.druck-blatt) .blaetter { display: none !important; }
+  .druck-blatt .blaetter { display: grid !important; margin: 0; }
+  .druck-blatt .noten, .druck-blatt .liedtext, .druck-blatt .liedtitel,
+  .druck-blatt .lieduntertitel, .druck-blatt .liedart { display: none !important; }
+  .blatt { border: 0; border-radius: 0; overflow: visible; background: #fff !important; break-inside: avoid; }
+  .blatt img { width: auto !important; max-width: 100%; max-height: 232mm; margin: 0 auto; filter: none !important; }
+  .blatt + .blatt { break-before: page; }
+  .liedtext { font-size: 13pt; columns: 2; column-gap: 12mm; }
+  .strophe { break-inside: avoid; }
+  .angaben { font-size: 9pt; margin-top: 8mm; break-inside: avoid; }
+  .druck-code {
+    display: flex; align-items: center; gap: 4mm; margin-top: 6mm;
+    font-size: 9pt; color: #333; break-inside: avoid;
+  }
+  .druck-code svg { width: 22mm; height: 22mm; flex: none; }
+  .liste a { padding: 2mm 0; }
+  .liste-titel { font-size: 13pt; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
